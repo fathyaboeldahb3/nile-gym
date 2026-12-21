@@ -377,7 +377,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .share{padding:54px 40px 58px}
 }
 
-.cls.wg{grid-column:1/-1;background:var(--bk);border-color:var(--y);color:#fff}
+.cls.wg{background:var(--bk);border-color:var(--y);color:#fff}
 .cls.wg:hover{background:#151515;border-color:var(--y)}
 .cls.wg .ic{background:var(--y);color:var(--bk)}
 .cls.wg h3{color:var(--y)}

@@ -90,6 +90,20 @@
       card.appendChild(a);
       classGrid.appendChild(card);
     });
+    var wg = DATA.womenGym;
+    if (wg) {
+      var w = el('article', 'cls wg reveal');
+      w.setAttribute('data-for', 'f');
+      var wic = el('div', 'ic'); wic.innerHTML = SVG_DB; w.appendChild(wic);
+      w.appendChild(el('h3', null, wg.title));
+      if (wg.text) w.appendChild(el('p', 'when', wg.text));
+      w.appendChild(el('p', 'when', [wg.days, wg.time].filter(Boolean).join(' • ') || 'المواعيد في الاستقبال'));
+      var wa = el('a', null, 'اسأل عن الجيم الحريمي');
+      wa.href = waLink('أهلاً نايل جيم، عايزة أعرف تفاصيل الجيم الحريمي');
+      wa.target = '_blank'; wa.rel = 'noopener';
+      w.appendChild(wa);
+      classGrid.appendChild(w);
+    }
     $$('#classFilters .chip').forEach(function (b) {
       b.addEventListener('click', function () {
         var key = b.getAttribute('data-f');
