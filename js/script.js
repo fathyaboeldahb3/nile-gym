@@ -70,6 +70,36 @@
     });
   }
 
+  /* ---------- نافذة تفاصيل الكلاس ---------- */
+  var clsDlg = $('#classModal');
+  function openClass(c) {
+    if (!clsDlg) return;
+    $('#cmTitle').textContent = c.name;
+    $('#cmInfo').textContent = c.info || '';
+    var body = $('#cmBody'); body.textContent = '';
+    var add = function (head, rows) {
+      body.appendChild(el('h4', null, head));
+      rows.forEach(function (r) {
+        var d = el('div', 'cm-row');
+        if (r.d) d.appendChild(el('span', 'cm-d', r.d));
+        r.t.split(/\n| — /).forEach(function (line) { d.appendChild(el('strong', 'cm-t', line)); });
+        body.appendChild(d);
+      });
+    };
+    if (c.sessions && c.sessions.length) add('حصص الكلاس', c.sessions.map(function (x) { return { d: x.day, t: x.text }; }));
+    if (c.days || c.time) add('ميعاد الكلاس', [{ d: c.days, t: c.time || '' }]);
+    (c.for || []).forEach(function (k) {
+      var h = DATA.hours && DATA.hours[k];
+      if (h) add('مواعيد الجيم ' + (k === 'f' ? 'حريمي' : 'رجالي'), h.map(function (x) { return { d: x.days, t: x.time }; }));
+    });
+    $('#cmWa').href = waLink('أهلاً نايل جيم، عايز أعرف تفاصيل كلاس ' + c.name);
+    if (clsDlg.showModal) clsDlg.showModal(); else clsDlg.setAttribute('open', '');
+  }
+  if (clsDlg) {
+    $('#cmClose').addEventListener('click', function () { clsDlg.close(); });
+    clsDlg.addEventListener('click', function (e) { if (e.target === clsDlg) clsDlg.close(); });
+  }
+
   var classGrid = $('#classGrid');
   if (classGrid) {
     var LABEL = { f: 'حريمي', m: 'رجالي' };
@@ -83,11 +113,12 @@
       (c.for && c.for.length > 1 ? ['للجميع'] : (c.for || []).map(function (k) { return LABEL[k]; })).forEach(function (x) { f.appendChild(el('span', null, x)); });
       card.appendChild(f);
       var when = [c.days, c.time].filter(Boolean).join(' • ');
-      card.appendChild(el('p', 'when', when || 'المواعيد في الاستقبال'));
-      var a = el('a', null, 'اسأل عن الكلاس');
-      a.href = waLink('أهلاً نايل جيم، عايز أعرف مواعيد كلاس ' + c.name);
-      a.target = '_blank'; a.rel = 'noopener';
+      card.appendChild(el('p', 'when', c.info || when || 'اضغط لمعرفة المواعيد'));
+      var a = el('button', 'more', 'التفاصيل والمواعيد');
+      a.type = 'button';
+      a.addEventListener('click', function () { openClass(c); });
       card.appendChild(a);
+      card.addEventListener('click', function (e) { if (e.target === card || e.target.tagName === 'H3' || e.target.className === 'when') openClass(c); });
       classGrid.appendChild(card);
     });
     $$('#classFilters .chip').forEach(function (b) {
@@ -115,7 +146,7 @@
       rows.forEach(function (r) {
         var row = el('div', 'hrow');
         row.appendChild(el('span', 'hd', r.days));
-        row.appendChild(el('strong', 'ht', r.time));
+        String(r.time).split('\n').forEach(function (l) { row.appendChild(el('strong', 'ht', l)); });
         box.appendChild(row);
       });
       hoursGrid.appendChild(box);
