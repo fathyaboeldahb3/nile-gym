@@ -18,11 +18,6 @@ window.NILE_DATA = {
     { name: 'سنوي',     duration: '',  price: '', unit: 'جنيه', features: [], badge: '', featured: false }
   ],
 
-  /* خانة الجيم الحريمي: بتظهر جنب الكلاسات (وفي فلتر "حريمي").
-     text: سطر وصف قصير، days/time: المواعيد. سيبهم فاضيين وهيظهر "المواعيد في الاستقبال".
-     لو مش عايزها امسح البلوك ده كله. */
-  womenGym: { title: 'الجيم الحريمي', text: 'مساحة مخصصة للسيدات فقط', days: '', time: '' },
-
   classes: [
     { name: 'فتنس',        for: ['f', 'm'], days: '', time: '' },
     { name: 'كروس فيت',    for: ['m'],      days: '', time: '' },
@@ -30,6 +25,7 @@ window.NILE_DATA = {
     { name: 'زومبا',       for: ['f'],      days: '', time: '' },
     { name: 'ايروبكس',     for: ['f'],      days: '', time: '' },
     { name: 'رقص شرقي',    for: ['f'],      days: '', time: '' },
-    { name: 'يوجا',        for: ['f'],      days: '', time: '' }
+    { name: 'يوجا',        for: ['f'],      days: '', time: '' },
+    { name: 'جيم حريمي',   for: ['f'],      days: '', time: '' }
   ]
 };
