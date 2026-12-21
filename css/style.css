@@ -377,3 +377,13 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .share{padding:54px 40px 58px}
 }
 
+
+.hours{padding-bottom:34px}
+.hours-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.hbox{background:#161616;border:2px solid #3a3500;border-radius:22px;padding:18px 16px}
+.hbox h3{margin:0 0 10px;font-size:22px;font-weight:800;color:var(--y)}
+.hrow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #2a2a2a}
+.hrow:first-of-type{border-top:0}
+.hrow .hd{font-size:14px;font-weight:600;color:#bbb}
+.hrow .ht{font-size:18px;font-weight:800;color:#fff;line-height:1.4}
+@media (min-width:700px){.hours-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}

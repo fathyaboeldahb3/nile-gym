@@ -104,6 +104,24 @@
     });
   }
 
+  /* ---------- مواعيد الجيم ---------- */
+  var hoursGrid = $('#hoursGrid');
+  if (hoursGrid && DATA.hours) {
+    [['m', 'رجالي'], ['f', 'حريمي']].forEach(function (g, i) {
+      var rows = DATA.hours[g[0]] || [];
+      var box = el('article', 'hbox reveal');
+      box.style.setProperty('--d', (i * 0.08) + 's');
+      box.appendChild(el('h3', null, g[1]));
+      rows.forEach(function (r) {
+        var row = el('div', 'hrow');
+        row.appendChild(el('span', 'hd', r.days));
+        row.appendChild(el('strong', 'ht', r.time));
+        box.appendChild(row);
+      });
+      hoursGrid.appendChild(box);
+    });
+  }
+
   /* ---------- زرار المشاركة ---------- */
   var shareBtn = $('#shareBtn');
   if (shareBtn) {
