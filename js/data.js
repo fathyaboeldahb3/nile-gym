@@ -15,9 +15,9 @@ window.NILE_DATA = {
   whatsapp: '201102217444',
 
   plans: [
-    { name: 'شهري',     duration: '',  price: '', unit: 'جنيه', features: [], badge: '', featured: false },
-    { name: '3 شهور',   duration: '',  price: '', unit: 'جنيه', features: [], badge: '', featured: true  },
-    { name: 'سنوي',     duration: '',  price: '', unit: 'جنيه', features: [], badge: '', featured: false }
+    { name: 'شهري',     months: 1,  duration: '',  price: '', unit: 'جنيه', features: [], badge: '', featured: false },
+    { name: '3 شهور',   months: 3,  duration: '',  price: '', unit: 'جنيه', features: [], badge: '', featured: true  },
+    { name: 'سنوي',     months: 12, duration: '',  price: '', unit: 'جنيه', features: [], badge: '', featured: false }
   ],
 
   /* مواعيد الجيم: كل عنصر = فترة. عدّل الأيام والساعات هنا بس. */
